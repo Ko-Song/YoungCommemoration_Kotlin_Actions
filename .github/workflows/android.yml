@@ -44,7 +44,7 @@ jobs:
       - name: Build APK
         run: |
           chmod +x ./gradlew
-          ./gradlew --no-daemon clean \
+          ./gradlew --no-daemon --info --refresh-dependencies clean \
             assembleNormalDebug \
             assembleQqDebug
 
