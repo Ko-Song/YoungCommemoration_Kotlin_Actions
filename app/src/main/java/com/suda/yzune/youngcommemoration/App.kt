@@ -6,17 +6,12 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
 import android.os.Build
-import com.crashlytics.android.Crashlytics
 import com.suda.yzune.youngcommemoration.utils.PreferenceUtils
-import io.fabric.sdk.android.Fabric
 
 class App : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        if (!BuildConfig.DEBUG && !Fabric.isInitialized()) {
-            Fabric.with(this, Crashlytics())
-        }
         PreferenceUtils.init(applicationContext)
 //        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
 //            var channelId = "schedule_reminder"
