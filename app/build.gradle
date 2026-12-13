@@ -6,8 +6,6 @@ apply plugin: 'kotlin-android-extensions'
 
 apply plugin: 'kotlin-kapt'
 
-apply plugin: 'io.fabric'
-
 apply plugin: 'kotlinx-serialization'
 
 android {
@@ -25,8 +23,6 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         packagingOptions {
             exclude 'META-INF/library_release.kotlin_module'
-
-            // prevent duplicate files
             exclude 'META-INF/DEPENDENCIES.txt'
             exclude 'META-INF/LICENSE.txt'
             exclude 'META-INF/NOTICE.txt'
@@ -38,18 +34,13 @@ android {
             exclude 'META-INF/dependencies.txt'
             exclude 'META-INF/LGPL2.1'
             exclude 'META-INF/ASL2.0'
-
-            //!!! android buildToolsVersion 19.0.3 does not support exclude with wildcards yet :-(
             exclude('org/apache/commons/codec/language/bm/*.txt')
-
             exclude 'lib/*/libRSSupport.so'
             exclude 'lib/*/librsjni.so'
             exclude 'lib/*/librsjni_androidx.so'
         }
         ndk {
-            // 选择要添加的对应cpu类型的.so库。
             abiFilters 'armeabi-v7a', "arm64-v8a", "x86"
-            // 还可以添加 'armeabi-v7a', 'armeabi-v8a','x86', 'x86_64', 'mips', 'mips64'
         }
     }
     buildTypes {
@@ -65,10 +56,7 @@ android {
     productFlavors {
         qq {
             resValue "string", "app_name", "Young纪念日"
-            //AndroidManifest.xml中定义的meta-data标签,
-            //需要和meta-data中的android:value="${CHANNEL}对应
             manifestPlaceholders = [CHANNEL: "qq"]
-            //Build中生成一个字符用来区分不同渠道的不同策略
             buildConfigField "String", "CHANNEL", "\"qq\""
         }
         normal {
@@ -112,12 +100,8 @@ dependencies {
     }
     implementation 'com.nbsp:library:1.8'
     implementation 'gdut.bsx:share2:0.9.3'
-    implementation('com.crashlytics.sdk.android:crashlytics:2.10.1@aar') {
-        transitive = true
-    }
     implementation 'com.github.chaychan:PowerfulViewLibrary:1.2.2'
     implementation 'com.github.Carbs0126:GregorianLunarCalendar:864e736fcc'
-
     testImplementation 'junit:junit:4.12'
     androidTestImplementation 'androidx.test.ext:junit:1.1.1'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.2.0'
